@@ -113,7 +113,7 @@ fn main() {
                 .and_then(|info| info.description.clone())
                 .unwrap_or("Unknown".into());
             println!(
-                r#"{{"output": {{"name": {:?}, "description": {:?}}}, "x": {}, "y": {}}}"#,
+                r#"{{"output":{{"name":{:?},"description":{:?}}},"x":{},"y":{}}}"#,
                 name, description, x, y
             );
         }
