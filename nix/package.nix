@@ -8,7 +8,7 @@
 rustPlatform.buildRustPackage {
   pname = "wlpp";
   version = "0.1.0";
-  cargoHash = "sha256-K0OefqBlRm+KYuZCxfi1NFF6or950Zbi4uLDEy00tuo=";
+  cargoHash = "sha256-v6BDqElcE7etLTOdV6NlhKhTZxdP4MtSiokDN/bs4Bs=";
 
   nativeBuildInputs = [
     pkg-config
