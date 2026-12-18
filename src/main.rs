@@ -48,18 +48,18 @@ Options:
 fn main() {
     env_logger::init();
 
-    let mut args = VecDeque::from_iter(std::env::args());
-    let prog = args.pop_front().unwrap();
+    let args = Vec::from_iter(std::env::args());
+    let prog = args.get(0).unwrap();
     let mut watch = false;
-    match args.make_contiguous() {
-        [flag] if flag == "--help" => {
+    match args.get(1..) {
+        Some([flag]) if flag == "--help" => {
             print_usage(&prog);
             std::process::exit(0);
         }
-        [flag] if flag == "--watch" => {
+        Some([flag]) if flag == "--watch" => {
             watch = true;
         }
-        [] => {}
+        Some([]) => {}
         _ => {
             print_usage(&prog);
             std::process::exit(1);
